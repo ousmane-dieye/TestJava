@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Révision Java – Cours de rattrapage</title>
+<meta name="claude:search" content="Page de révision Java pour un cours de rattrapage en visioconférence. Les questions (QCM, sorties de programme, exercice de gestion de stock avec constructeurs) s’affichent sans réponse, et un bouton révèle la bonne réponse avec une courte explication. Ressemble à un quiz ou à des flashcards de cours.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1a;--muted:#62625c;--line:#dcdcd5;--accent:#c2410c;--ok:#15803d;--okbg:#e8f5ec;--code:#f0efe9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--card:#211f1d;--text:#efeee9;--muted:#a3a29a;--line:#3a3834;--accent:#fb923c;--ok:#4ade80;--okbg:#17301f;--code:#2a2825}}
+:root[data-theme="dark"]{--bg:#161614;--card:#211f1d;--text:#efeee9;--muted:#a3a29a;--line:#3a3834;--accent:#fb923c;--ok:#4ade80;--okbg:#17301f;--code:#2a2825}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}
+h2{font-size:1.15rem;margin:2em 0 .6em;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,summary{font:inherit;cursor:pointer}
+.bar button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.q{font-weight:600;margin:0 0 10px}
+ul.opts{list-style:none;padding:0;margin:0 0 12px}
+ul.opts li{padding:6px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;font:14px/1.45 ui-monospace,Consolas,monospace;margin:8px 0}
+details summary{display:inline-block;background:var(--accent);color:#fff;padding:7px 14px;border-radius:8px;list-style:none;font-weight:600}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{background:var(--muted)}
+.ans{margin-top:12px;padding:12px 14px;background:var(--okbg);border-left:4px solid var(--ok);border-radius:6px}
+.ans b{color:var(--ok)}
+.sm{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Révision Java</h1>
+<p class="sm">Cours de rattrapage. Réfléchis d’abord, puis clique sur « Afficher la réponse ».</p>
+<div class="bar">
+<button onclick="setAll(false)">Tout masquer</button>
+<button onclick="setAll(true)">Tout afficher</button>
+</div>
+
+<h2>Partie 1 · QCM</h2>
+
+<div class="card"><p class="q">Q1. À la compilation, le compilateur convertit le code source en code indépendant de la plateforme, compris par la JVM. Comment s’appelle-t-il ?</p>
+<ul class="opts"><li>a) code machine</li><li>b) code binaire</li><li>c) code JVM (byte code)</li><li>d) code java</li></ul>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : c) byte code.</b> Le compilateur produit des fichiers .class en bytecode, identiques sur toutes les machines. La JVM de chaque plateforme se charge ensuite de l’exécuter.</div></details></div>
+
+<div class="card"><p class="q">Q2. Le constructeur par défaut…</p>
+<ul class="opts"><li>a) est toujours généré par le compilateur</li><li>b) est généré par le compilateur si aucun constructeur n’est créé par le développeur</li><li>c) est toujours créé par le compilateur si la classe possède au moins une sous-classe</li></ul>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : b).</b> Le compilateur ne le génère que si la classe n’a aucun constructeur. Dès qu’on en écrit un, le constructeur par défaut disparaît.</div></details></div>
+
+<div class="card"><p class="q">Q3. Quelle est la bonne façon de créer un objet <code>unObjet</code> de la classe <code>UneClass</code> ?</p>
+<ul class="opts"><li>a) new unObjet = UneClass();</li><li>b) class unObjet = null;</li><li>c) class unObjet = new class();</li><li>d) UneClass unObjet = new UneClass();</li></ul>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : d).</b> On déclare le type, puis le nom de la variable, puis on appelle le constructeur avec <code>new</code>. La forme générale est <code>Type nom = new Type();</code>.</div></details></div>
+
+<div class="card"><p class="q">Q4. Quelle est la sortie de ce code ?</p>
+<pre>int x = 5;
+System.out.println(x++);
+System.out.println(++x);</pre>
+<ul class="opts"><li>a) 5 puis 7</li><li>b) 6 puis 7</li><li>c) 5 puis 6</li><li>d) 6 puis 6</li></ul>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : a) 5 puis 7.</b> <code>x++</code> affiche 5 puis passe x à 6. <code>++x</code> incrémente d’abord (x = 7) puis affiche 7.</div></details></div>
+
+<div class="card"><p class="q">Q5. Quel est le résultat de ces instructions ?</p>
+<pre>byte b = 0;
+b = b + 1;</pre>
+<ul class="opts"><li>a) Compilation réussie</li><li>b) Erreur de compilation : conversion implicite de int vers byte impossible</li><li>c) Erreur : b n’est pas initialisé</li><li>d) b = 1</li></ul>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : b).</b> L’expression <code>b + 1</code> est de type int, et on ne peut pas l’affecter à un byte sans conversion. Il faut écrire <code>b = (byte)(b + 1);</code> ou simplement <code>b++;</code>.</div></details></div>
+
+<div class="card"><p class="q">Q6. La classe contient déjà <code>public static int plus(int a, int b) { return a + b; }</code>. Laquelle de ces méthodes est une surcharge valide ?</p>
+<ul class="opts"><li>a) public static int plus(int x, int y) { return x + y; }</li><li>b) public static double plus(int a, int b) { return a + b; }</li><li>c) public static double plus(int a, double b) { return a + b; }</li><li>d) public static int somme(int a, int b, int c) { return a + b + c; }</li></ul>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : c).</b> Une surcharge garde le même nom mais change la liste des paramètres (ici int, double). Les cas a et b ont les mêmes paramètres (le type de retour ne compte pas), et d porte un autre nom.</div></details></div>
+
+<h2>Partie 2 · Sorties de programme</h2>
+
+<div class="card"><p class="q">S1. Qu’affiche ce code ?</p>
+<pre>for (int i = 8; i &gt; 0; i--) {
+    if (i % 2 == 1) break;
+    System.out.print(i + 1 + " – ");
+}</pre>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : <code>9 –</code></b> Pour i = 8 (pair), on affiche 8 + 1 = 9. Pour i = 7 (impair), <code>break</code> arrête la boucle.</div></details></div>
+
+<div class="card"><p class="q">S2. Quelle est la sortie du programme ?</p>
+<pre>int S = 0;
+int i;
+for (i = 1; i &lt;= 6; i++) ;
+S = S + i;
+System.out.println(S);</pre>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponse : 7.</b> Le <code>;</code> après le <code>for</code> donne un corps vide : la boucle ne fait qu’incrémenter i jusqu’à 7. Ensuite <code>S = S + i</code> s’exécute une seule fois, soit 0 + 7.</div></details></div>
+
+<div class="card"><p class="q">S3. Donner la valeur de <code>v</code> après chacune des 4 instructions.</p>
+<pre>int a = 5, b = 4;
+String v;
+v = "76 " + a + b;
+v = "(53) " + (a + b);
+v = "" + 'a' + b;
+v = a + b + "321";</pre>
+<details><summary>Afficher la réponse</summary><div class="ans"><b>Réponses :</b> <code>76 54</code> · <code>(53) 9</code> · <code>a4</code> · <code>9321</code><br>Dès qu’un opérande est une String, le <code>+</code> concatène de gauche à droite. Sans String à gauche (<code>a + b</code>), c’est une addition : 9, puis on concatène "321".</div></details></div>
+
+<h2>Partie 3 · Exercice : gestion du stock d’une boutique</h2>
+
+<div class="card">
+<p class="q">Une boutique vend des produits. Le prix (en FCFA) et le stock sont des entiers. On modélise un produit par une classe <code>Produit</code>.</p>
+<ol>
+<li>Écrire la classe <code>Produit</code> avec les attributs privés <code>nom</code> (String), <code>prix</code> (int), <code>stock</code> (int). <span class="sm">(1 pt)</span></li>
+<li>Écrire le <b>constructeur sans paramètre</b> : nom « Inconnu », prix 0, stock 0. <span class="sm">(1 pt)</span></li>
+<li>Écrire le <b>constructeur avec paramètres</b> <code>Produit(String nom, int prix, int stock)</code>. Si prix ou stock est négatif, il est mis à 0. <span class="sm">(1,5 pt)</span></li>
+<li><code>public int calculerTotal(int quantite)</code> : renvoie le montant de la vente. <span class="sm">(1 pt)</span></li>
+<li>Surcharge <code>calculerTotal(int quantite, int remise)</code>, remise en %. Prix 500 : <code>calculerTotal(4)</code> → 2000 ; <code>calculerTotal(4, 10)</code> → 1800. <span class="sm">(1,5 pt)</span></li>
+<li><code>public void vendre(int quantite)</code> : si quantite &gt; stock, affiche « Stock insuffisant » (stock inchangé), sinon diminue le stock. <span class="sm">(1,5 pt)</span></li>
+<li><code>public void approvisionner(int quantite)</code> : si quantite ≤ 0, affiche « Quantité invalide », sinon augmente le stock. <span class="sm">(1 pt)</span></li>
+<li><code>public void afficher()</code> : affiche <code>Riz - 500 FCFA - Stock : 20</code>. <span class="sm">(0,5 pt)</span></li>
+<li><code>main</code> : crée <code>p1</code> (constructeur sans paramètre) et l’affiche ; crée <code>p2 = new Produit("Riz", 500, 20)</code> ; affiche en boucle (au moins une fois) le menu sur p2 jusqu’à la saisie de 0, avec <code>Scanner</code> et <code>switch</code>. Choix invalide : « Choix incorrect ». <span class="sm">(3 pts)</span>
+<pre>1 : vendre (on saisit la quantité)
+2 : approvisionner (on saisit la quantité)
+3 : afficher le produit
+0 : quitter</pre></li>
+<li>L’utilisateur tape dans l’ordre : 1 puis 5, 1 puis 30, 2 puis 10, 3, 0. Donner ce qui s’affiche (hors menu et hors <code>p1</code>). <span class="sm">(2 pts)</span></li>
+</ol>
+
+<details><summary>Afficher la réponse (question 10)</summary><div class="ans"><b>Affichage :</b><pre>Stock insuffisant
+Riz - 500 FCFA - Stock : 25</pre>Le stock passe de 20 à 15 (vente de 5), la vente de 30 est refusée. Puis 15 + 10 = 25.</div></details>
+<br>
+<details><summary>Afficher le corrigé (code)</summary>
+<pre>class Produit {
+    private String nom;
+    private int prix;
+    private int stock;
+
+    public Produit() {
+        nom = "Inconnu"; prix = 0; stock = 0;
+    }
+
+    public Produit(String nom, int prix, int stock) {
+        this.nom = nom;
+        this.prix = (prix &lt; 0) ? 0 : prix;
+        this.stock = (stock &lt; 0) ? 0 : stock;
+    }
+
+    public int calculerTotal(int quantite) {
+        return prix * quantite;
+    }
+
+    public int calculerTotal(int quantite, int remise) {
+        return calculerTotal(quantite) * (100 - remise) / 100;
+    }
+
+    public void vendre(int quantite) {
+        if (quantite &gt; stock) System.out.println("Stock insuffisant");
+        else stock -= quantite;
+    }
+
+    public void approvisionner(int quantite) {
+        if (quantite &lt;= 0) System.out.println("Quantité invalide");
+        else stock += quantite;
+    }
+
+    public void afficher() {
+        System.out.println(nom + " - " + prix + " FCFA - Stock : " + stock);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Produit p1 = new Produit();
+        p1.afficher();
+        Produit p2 = new Produit("Riz", 500, 20);
+        int choix;
+        do {
+            System.out.println("1 : vendre");
+            System.out.println("2 : approvisionner");
+            System.out.println("3 : afficher le produit");
+            System.out.println("0 : quitter");
+            choix = sc.nextInt();
+            switch (choix) {
+                case 1: System.out.print("Quantité : "); p2.vendre(sc.nextInt()); break;
+                case 2: System.out.print("Quantité : "); p2.approvisionner(sc.nextInt()); break;
+                case 3: p2.afficher(); break;
+                case 0: System.out.println("Au revoir"); break;
+                default: System.out.println("Choix incorrect");
+            }
+        } while (choix != 0);
+    }
+}</pre></details>
+</div>
+</main>
+<script>
+function setAll(open){document.querySelectorAll("details").forEach(function(d){d.open=open;});}
+</script>
+</body>
+</html>
